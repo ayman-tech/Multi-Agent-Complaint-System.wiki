@@ -95,3 +95,27 @@ prepare plain context objects, and render Jinja templates.
 - Jinja templates render server-side HTML using route-provided context.
 - The same DB tables power both API responses and dashboard/trace pages.
 - Static assets in `app/static` provide theme and UI behavior on top of rendered HTML.
+
+## Repository layout
+
+```text
+app/
+  agents/           Specialist agents and intake logic
+  api/              JSON and integration routes
+  db/               SQLAlchemy models and DB initialization
+  documents/        Upload, OCR, extraction, and document processing
+  evals/            Benchmark datasets, judge logic, eval runners
+  knowledge/        Mock bank knowledge pack and taxonomy
+  observability/    Workflow logging, persistence, tracing helpers
+  orchestrator/     LangGraph workflow and state
+  retrieval/        pgvector ingestion and retrieval indexes
+  schemas/          Pydantic schemas
+  static/           CSS and JS
+  templates/        Jinja templates
+  ui/               HTML routes and page context builders
+  utils/            Shared helpers
+
+main.py             FastAPI entry point
+docker-compose.yml  Local Postgres + app
+complaints.csv      Optional CFPB dataset used for retrieval / evaluation seeding
+```
