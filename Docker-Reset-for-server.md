@@ -9,8 +9,7 @@ sudo docker rm -v <container-id>
 Remove volumes
 ```bash
 sudo docker volume ls
-sudo docker stop <volume-name>
-sudo docker rm -v <volume-name>
+sudo docker volume rm <volume-name>
 ```
 Deploy
 ```bash
