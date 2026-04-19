@@ -4,11 +4,16 @@ Remove Containers
 ```bash
 sudo docker ps -a
 sudo docker stop <container-id>
-docker rm -v <container-id>
+sudo docker rm -v <container-id>
 ```
 Remove volumes
 ```bash
-docker volume ls
-docker stop <volume-name>
-docker rm -v <volume-name>
+sudo docker volume ls
+sudo docker stop <volume-name>
+sudo docker rm -v <volume-name>
+```
+Deploy
+```bash
+sudo docker compose up --build -d
+sudo docker compose logs -f app
 ```
